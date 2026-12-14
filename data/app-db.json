@@ -1,0 +1,142 @@
+{
+  "users": [
+    {
+      "id": "usr-ac61ed57-23b6-4d51-8d60-406b8bcf6770",
+      "nome": "Administrador",
+      "username": "foodrota",
+      "email": "admin@foodrota.com",
+      "passwordHash": "d90adcf32ee80adc731629b4dab4c939:dc984741591360029346db2e57e685255be49ef325c293a61686cfc881527a62a1bcacb2785e2de53a94e82c81203a1ef400d3d898235acc4fc069379a9bc87a",
+      "role": "admin",
+      "telefone": "(11) 99999-0000",
+      "bloqueado": false,
+      "createdAt": "2026-12-01T15:29:51.094Z"
+    }
+  ],
+  "addresses": [],
+  "categories": [
+    {
+      "id": "cat-lanches",
+      "nome": "Lanches / Fast Food",
+      "slug": "lanches",
+      "icone": "beef",
+      "ordem": 1,
+      "ativo": true
+    },
+    {
+      "id": "cat-pizzas",
+      "nome": "Pizzas",
+      "slug": "pizzas",
+      "icone": "pizza",
+      "ordem": 2,
+      "ativo": true
+    },
+    {
+      "id": "cat-japonesa",
+      "nome": "Japonesa / Sushi",
+      "slug": "japonesa",
+      "icone": "fish",
+      "ordem": 3,
+      "ativo": true
+    },
+    {
+      "id": "cat-brasileira",
+      "nome": "Brasileira / Comida Caseira",
+      "slug": "brasileira",
+      "icone": "utensils",
+      "ordem": 4,
+      "ativo": true
+    },
+    {
+      "id": "cat-acai",
+      "nome": "Açaí / Sorvetes",
+      "slug": "acai-sorvetes",
+      "icone": "ice-cream-cone",
+      "ordem": 5,
+      "ativo": true
+    },
+    {
+      "id": "cat-bebidas",
+      "nome": "Bebidas",
+      "slug": "bebidas",
+      "icone": "cup-soda",
+      "ordem": 6,
+      "ativo": true
+    },
+    {
+      "id": "cat-doces",
+      "nome": "Doces / Sobremesas",
+      "slug": "doces",
+      "icone": "cake-slice",
+      "ordem": 7,
+      "ativo": true
+    },
+    {
+      "id": "cat-saudavel",
+      "nome": "Saudável / Fitness",
+      "slug": "saudavel",
+      "icone": "salad",
+      "ordem": 8,
+      "ativo": true
+    },
+    {
+      "id": "cat-mercado",
+      "nome": "Mercado / Conveniência",
+      "slug": "mercado",
+      "icone": "shopping-basket",
+      "ordem": 9,
+      "ativo": true
+    },
+    {
+      "id": "cat-farmacia",
+      "nome": "Farmácia",
+      "slug": "farmacia",
+      "icone": "pill",
+      "ordem": 10,
+      "ativo": true
+    },
+    {
+      "id": "cat-pet",
+      "nome": "Pet Shop",
+      "slug": "pet-shop",
+      "icone": "paw-print",
+      "ordem": 11,
+      "ativo": true
+    },
+    {
+      "id": "cat-padaria",
+      "nome": "Padaria",
+      "slug": "padaria",
+      "icone": "croissant",
+      "ordem": 12,
+      "ativo": true
+    },
+    {
+      "id": "cat-churrasco",
+      "nome": "Churrasco",
+      "slug": "churrasco",
+      "icone": "flame",
+      "ordem": 13,
+      "ativo": true
+    },
+    {
+      "id": "cat-vegetariano",
+      "nome": "Vegetariano / Vegano",
+      "slug": "vegetariano",
+      "icone": "leaf",
+      "ordem": 14,
+      "ativo": true
+    }
+  ],
+  "stores": [],
+  "storeCategories": [],
+  "products": [],
+  "orders": [],
+  "reviews": [],
+  "settings": {
+    "platformFeeRate": 0,
+    "commissionRate": 0,
+    "supportPhone": "",
+    "minOrderValue": 0,
+    "banners": []
+  }
+}

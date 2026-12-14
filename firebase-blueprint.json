@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil de usuário autenticado e controle de acesso",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "lojista", "cliente"] },
+        "telefone": { "type": "string", "maxLength": 32 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "bloqueado": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nome", "email", "role", "telefone", "bloqueado", "createdAt", "updatedAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Endereço de entrega salvo pelo usuário",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "apelido": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rua": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "numero": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "bairro": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "cidade": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "uf": { "type": "string", "minLength": 2, "maxLength": 2 },
+        "cep": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "complemento": { "type": "string", "maxLength": 160 },
+        "padrao": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "apelido", "rua", "numero", "bairro", "cidade", "uf", "cep", "padrao"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registro de privilégio administrativo",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoria global do catálogo de delivery",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "icone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "imagemUrl": { "type": "string", "maxLength": 500 },
+        "ordem": { "type": "number" },
+        "ativo": { "type": "boolean" }
+      },
+      "required": ["id", "nome", "slug", "icone", "ordem", "ativo"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Loja de delivery cadastrada na plataforma",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^$|^[a-zA-Z0-9_\\-]+$" },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "descricao": { "type": "string", "maxLength": 500 },
+        "endereco": { "type": "string", "maxLength": 240 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "categoriaId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoriasIds": { "type": "array" },
+        "taxaEntrega": { "type": "number" },
+        "taxasPorBairro": { "type": "array" },
+        "tempoMedio": { "type": "number" },
+        "avaliacao": { "type": "number" },
+        "totalAvaliacoes": { "type": "number" },
+        "aberto": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["aberta", "fechada", "pausada"] },
+        "pagamentosAceitos": { "type": "array" },
+        "horarioJson": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "nome",
+        "slug",
+        "logoUrl",
+        "bannerUrl",
+        "descricao",
+        "endereco",
+        "categoriaId",
+        "categoriasIds",
+        "taxaEntrega",
+        "taxasPorBairro",
+        "tempoMedio",
+        "avaliacao",
+        "totalAvaliacoes",
+        "aberto",
+        "status",
+        "pagamentosAceitos",
+        "horarioJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreCategory": {
+      "title": "StoreCategory",
+      "description": "Categoria interna do cardápio de uma loja",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ordem": { "type": "number" },
+        "ativo": { "type": "boolean" }
+      },
+      "required": ["id", "storeId", "nome", "ordem", "ativo"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto do cardápio de uma loja",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^$|^[a-zA-Z0-9_\\-]+$" },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "descricao": { "type": "string", "maxLength": 600 },
+        "fotoUrl": { "type": "string", "maxLength": 500 },
+        "preco": { "type": "number" },
+        "precoPromo": { "type": "number" },
+        "disponivel": { "type": "boolean" },
+        "tempoPreparo": { "type": "number" },
+        "tags": { "type": "array" },
+        "optionGroups": { "type": "array" },
+        "ordem": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "storeId",
+        "categoryId",
+        "nome",
+        "descricao",
+        "fotoUrl",
+        "preco",
+        "disponivel",
+        "tempoPreparo",
+        "tags",
+        "optionGroups",
+        "ordem",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido realizado por cliente em uma loja",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "codigo": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeOwnerId": { "type": "string", "maxLength": 128, "pattern": "^$|^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clienteNome": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clienteTelefone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "enderecoJson": { "type": "object" },
+        "status": { "type": "string", "enum": ["recebido", "preparando", "saiu_entrega", "entregue", "cancelado"] },
+        "subtotal": { "type": "number" },
+        "taxaEntrega": { "type": "number" },
+        "total": { "type": "number" },
+        "formaPagamento": { "type": "string", "enum": ["pix", "cartao", "dinheiro"] },
+        "troco": { "type": "number" },
+        "observacoes": { "type": "string", "maxLength": 500 },
+        "itens": { "type": "array" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "codigo",
+        "userId",
+        "storeId",
+        "storeOwnerId",
+        "storeName",
+        "clienteNome",
+        "clienteTelefone",
+        "enderecoJson",
+        "status",
+        "subtotal",
+        "taxaEntrega",
+        "total",
+        "formaPagamento",
+        "itens",
+        "reviewed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Avaliação de pedido entregue",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clienteNome": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nota": { "type": "number" },
+        "comentario": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "userId", "storeId", "clienteNome", "nota", "comentario", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Configurações gerais da plataforma e banners promocionais",
+      "type": "object",
+      "properties": {
+        "platformFeeRate": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "supportPhone": { "type": "string", "maxLength": 32 },
+        "minOrderValue": { "type": "number" },
+        "banners": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformFeeRate", "commissionRate", "supportPhone", "minOrderValue", "banners", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis dos usuários (leitura restrita ao dono ou admin)"
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/UserAddress" },
+      "description": "Endereços salvos do usuário (leitura/escrita restrita ao dono ou admin)"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Lista de administradores autorizados"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias globais de delivery"
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Lojas cadastradas na plataforma"
+    },
+    "/stores/{storeId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/StoreCategory" },
+      "description": "Categorias do cardápio de uma loja"
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Itens do cardápio de uma loja"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos dos clientes"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Avaliações públicas de pedidos entregues"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Configurações gerais e banners da plataforma"
+    }
+  }
+}

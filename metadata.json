@@ -1,0 +1,6 @@
+{
+  "name": "RotaFood — Delivery & Marketplace",
+  "description": "Plataforma completa de delivery multi-lojas e multi-categorias com construtor de cardápio, painel administrativo e acompanhamento em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
